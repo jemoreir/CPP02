@@ -114,3 +114,31 @@ bool Fixed::operator!=(const Fixed& other) const
 
     return (a != b);
 }
+
+Fixed Fixed::operator+(const Fixed& other) const
+{
+    Fixed result;
+    result.setRawBits(this->fixed_value + other.getRawBits());
+    return (result);
+}
+
+Fixed Fixed::operator-(const Fixed& other) const
+{
+    Fixed result;
+    result.setRawBits(this->fixed_value - other.getRawBits());
+    return (result);
+}
+
+Fixed Fixed::operator*(const Fixed& other) const
+{
+    Fixed result;
+    result.setRawBits((this->fixed_value * other.getRawBits()) / (1 << this->fractional_bits));
+    return (result);
+}
+
+Fixed Fixed::operator/(const Fixed& other) const
+{
+    Fixed result;
+    result.setRawBits(this->fixed_value * (1 << this->fractional_bits) / other.getRawBits());
+    return (result);
+}
